@@ -9,7 +9,7 @@
  * Deliberately does NOT import shared/expected.ts: that oracle is an
  * independent implementation of the same rules, and tests prove both agree.
  */
-import { z } from 'zod';
+
 import {
   FAULTS,
   GUEST_PROFILE,
@@ -47,6 +47,7 @@ import {
   type Profile,
 } from './adapters.js';
 import { json, newRequestId } from './http.js';
+import { parseOrderRequest, type Parsed } from '../shared/request.js';
 import { sleep } from './sleep.js';
 
 export interface GatewayOptions {
@@ -58,25 +59,7 @@ export const RETRY_AFTER_SECONDS = '30';
 
 // ---------------------------------------------------------------- validation
 
-export const OrderRequestSchema = z.object({
-  userId: z
-    .string()
-    .min(1)
-    .max(64)
-    .regex(/^[A-Za-z0-9_-]+$/, 'userId may only contain letters, digits, "_" and "-"'),
-  sku: z.string().min(1).max(64),
-  quantity: z.number().int().min(1).max(99),
-});
-
-export type Parsed<T> = { ok: true; value: T } | { ok: false; message: string };
-
-export function parseOrderRequest(data: unknown): Parsed<OrderRequest> {
-  const r = OrderRequestSchema.safeParse(data);
-  if (r.success) return { ok: true, value: r.data };
-  const issue = r.error.issues[0];
-  const where = issue && issue.path.length > 0 ? `${issue.path.join('.')}: ` : '';
-  return { ok: false, message: `Invalid order request. ${where}${issue?.message ?? 'bad input'}` };
-}
+export { OrderRequestSchema, parseOrderRequest, type Parsed } from '../shared/request.js';
 
 /** Read routing and injected faults from the `x-route-*` / `x-fault-*` headers. */
 export function parseScenario(headers: Headers): Parsed<Scenario> {
@@ -499,7 +482,11 @@ export async function handleOrder(request: Request, opts: GatewayOptions = {}): 
   const t0 = performance.now();
   const requestId = newRequestId();
   const invalid = (status: number, message: string, extra: Record<string, string> = {}): Response => {
-    const res = errorResponse({ status, code: 'INVALID_REQUEST', message, retryable: false }, requestId);
+    const trace: Trace | undefined =
+      request.headers.get(HEADERS.trace) === '1'
+        ? { requestId, totalMs: Math.round(performance.now() - t0), spans: [], decisions: [`Request rejected before any upstream call: ${message}`] }
+        : undefined;
+    const res = errorResponse({ status, code: 'INVALID_REQUEST', message, retryable: false }, requestId, trace);
     for (const [k, v] of Object.entries(extra)) res.headers.set(k, v);
     return res;
   };

@@ -40,7 +40,7 @@ const DEFAULT_DEPS: RouteDeps = { loadAi };
 
 /** Pick the module that serves a path. */
 async function moduleFor(pathname: string, deps: RouteDeps): Promise<HandlerModule | 'ai-missing' | undefined> {
-  if (pathname === '/api/orders') return orders as HandlerModule;
+  if (pathname === '/api/orders') return orders as unknown as HandlerModule;
   if (pathname === '/api/health') return health as unknown as HandlerModule;
   if (pathname === '/api/upstream' || pathname.startsWith('/svc/')) return upstream as HandlerModule;
   if (pathname === '/api/ai') return (await deps.loadAi()) ?? 'ai-missing';

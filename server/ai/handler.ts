@@ -47,36 +47,8 @@ export function errorResponse(code: AiErrorCode, message: string, retryAfterSeco
   );
 }
 
-/**
- * Sliding-window limiter, in memory. Best effort only: each serverless
- * instance has its own map, which is fine for protecting a free quota.
- */
-export function createRateLimiter(limit = RATE_LIMIT, windowMs = RATE_WINDOW_MS) {
-  const hits = new Map<string, number[]>();
-  return {
-    /** Records a hit; returns seconds to wait if over the limit, else 0. */
-    hit(key: string, now: number): number {
-      const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
-      if (recent.length >= limit) {
-        hits.set(key, recent);
-        const oldest = recent[0] ?? now;
-        return Math.max(1, Math.ceil((oldest + windowMs - now) / 1000));
-      }
-      recent.push(now);
-      hits.set(key, recent);
-      if (hits.size > 5000) {
-        for (const [k, v] of hits) if (v.every((t) => now - t >= windowMs)) hits.delete(k);
-      }
-      return 0;
-    },
-  };
-}
-
-export function clientIp(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  const first = forwarded?.split(',')[0]?.trim();
-  return first || request.headers.get('x-real-ip')?.trim() || 'unknown';
-}
+export { createRateLimiter, clientIp } from '../rate-limit.js';
+import { createRateLimiter, clientIp } from '../rate-limit.js';
 
 type Generate = <T>(opts: GenerateJsonOptions<T>) => Promise<GenerateJsonResult<T>>;
 
@@ -87,7 +59,7 @@ export interface AiHandlerDeps {
   now: () => number;
 }
 
-const defaultLimiter = createRateLimiter();
+const defaultLimiter = createRateLimiter(RATE_LIMIT, RATE_WINDOW_MS);
 
 export function createAiHandler(overrides: Partial<AiHandlerDeps> = {}) {
   const deps: AiHandlerDeps = {

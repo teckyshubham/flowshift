@@ -46,7 +46,7 @@ function setup(env: Record<string, string | undefined> = { GEMINI_API_KEY: 'k-12
   const handle = createAiHandler({
     env,
     generate: generate as never,
-    limiter: createRateLimiter(),
+    limiter: createRateLimiter(20),
     now: () => 1_000_000,
   });
   return { handle, generate };

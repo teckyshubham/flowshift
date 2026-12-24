@@ -189,6 +189,7 @@ export interface OrderSuccess {
 
 export const ERROR_CODES = [
   'INVALID_REQUEST',
+  'RATE_LIMITED',
   'USER_NOT_FOUND',
   'OUT_OF_STOCK',
   'INVENTORY_TIMEOUT',
@@ -267,11 +268,13 @@ export const DEFAULT_PRICE = 2500;
 export const GUEST_PROFILE = { name: 'Guest', tier: 'standard' as Tier };
 
 export function priceFor(sku: string): number {
-  return CATALOG[sku] ?? DEFAULT_PRICE;
+  // Own keys only: ids like "constructor" or "__proto__" must not hit Object.prototype.
+  return Object.hasOwn(CATALOG, sku) ? (CATALOG[sku] ?? DEFAULT_PRICE) : DEFAULT_PRICE;
 }
 
 export function profileFor(userId: string): { name: string; tier: Tier } {
-  return USERS[userId] ?? { name: `Customer ${userId}`, tier: 'standard' };
+  const known = Object.hasOwn(USERS, userId) ? USERS[userId] : undefined;
+  return known ?? { name: `Customer ${userId}`, tier: 'standard' };
 }
 
 export function totalFor(unitPrice: number, quantity: number, tier: Tier): number {

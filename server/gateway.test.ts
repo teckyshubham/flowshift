@@ -223,7 +223,8 @@ describe('handleOrder: request validation', () => {
       expect(r.status).toBe(400);
       expect(err(r.body)).toMatchObject({ code: 'INVALID_REQUEST', retryable: false });
       expect(err(r.body).message.length).toBeGreaterThan(10);
-      expect(r.body._trace).toBeUndefined();
+      // Rejected before any upstream call: the trace (when asked for) has no spans.
+      expect(r.body._trace?.spans ?? []).toEqual([]);
     }
   });
 });

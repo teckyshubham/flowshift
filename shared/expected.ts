@@ -31,6 +31,7 @@ import {
   type Version,
   healthyScenario,
 } from './contract.js';
+import { parseOrderRequest } from './request.js';
 
 export interface ExpectedCall {
   service: ServiceName;
@@ -132,6 +133,12 @@ export function predict(scenario: Scenario, request: OrderRequest): ExpectedResu
     calls,
     explanation,
   });
+  const parsed = parseOrderRequest(request);
+  if (!parsed.ok) {
+    explanation.push(`${parsed.message} → 400 INVALID_REQUEST before any upstream is called.`);
+    return fail(400, 'INVALID_REQUEST', false);
+  }
+
   const describe = (service: ServiceName, run: { calls: ExpectedCall[]; final: AttemptOutcome }) => {
     const n = run.calls.length;
     explanation.push(
