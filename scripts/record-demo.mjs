@@ -181,6 +181,12 @@ await send(6500);
 await caption('Card declined → 402, and the saga releases the reserved stock', 'The dashed violet edge is the compensation call');
 await click('Payment declined');
 await send(6000);
+await caption('Explain with AI: Gemini explains the failure in plain English', 'Root cause, what the client sees, why the response is correct, and what to fix during the migration');
+await click('Explain with AI');
+await waitForText('Root cause', 40000).catch(() => {});
+await sleep(6500);
+await page.keyboard.press('Escape');
+await sleep(800);
 
 await caption('Payment timeout → 504 PAYMENT_STATUS_UNKNOWN', 'Payments are never retried: the stock is kept and the order is flagged for reconciliation');
 await click('Payment timeout');
