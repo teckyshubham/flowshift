@@ -5,6 +5,10 @@
  * enforced; schemas.test.ts keeps the two in step). Hand-written rather than
  * generated so they stay inside the JSON Schema subset Gemini accepts and so
  * every field carries a description the model can use.
+ *
+ * Deliberately NO numeric ranges or array length limits here: Gemini compiles
+ * the schema into a decoding grammar and rejects ("too many states") schemas
+ * with long array limits. All limits are enforced by zod after the answer.
  */
 import { CLIENT_ACTIONS, FAILURE_KINDS, HTTP_METHODS, STEP_KINDS } from '../../shared/ai.js';
 
@@ -14,15 +18,12 @@ const str = (description: string): JsonSchema => ({ type: 'string', description 
 const bool = (description: string): JsonSchema => ({ type: 'boolean', description });
 const int = (description: string, minimum: number, maximum: number): JsonSchema => ({
   type: 'integer',
-  description,
-  minimum,
-  maximum,
+  description: `${description} (${minimum}–${maximum})`,
 });
 const strings = (description: string, maxItems: number): JsonSchema => ({
   type: 'array',
-  description,
+  description: `${description} At most ${maxItems}.`,
   items: { type: 'string' },
-  maxItems,
 });
 
 export const DETECT_JSON_SCHEMA: JsonSchema = {
@@ -40,9 +41,7 @@ export const DETECT_JSON_SCHEMA: JsonSchema = {
     },
     steps: {
       type: 'array',
-      description: 'Every downstream call the entry endpoint makes, in execution order.',
-      minItems: 1,
-      maxItems: 25,
+      description: 'Every downstream call the entry endpoint makes, in execution order (1 to 25 steps).',
       items: {
         type: 'object',
         properties: {
@@ -62,8 +61,7 @@ export const DETECT_JSON_SCHEMA: JsonSchema = {
     },
     failures: {
       type: 'array',
-      description: 'For every step, one row per relevant failure type.',
-      maxItems: 150,
+      description: 'For every step, one row per relevant failure type (at most 150 rows).',
       items: {
         type: 'object',
         properties: {
