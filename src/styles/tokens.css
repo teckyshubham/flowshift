@@ -97,3 +97,35 @@
     --dur: 0ms;
   }
 }
+
+/* Added for the UI layer. */
+:root,
+:root[data-theme='dark'] {
+  --bg-grid-strong: rgba(148, 163, 255, 0.16);
+  --glow-ok: rgba(52, 211, 153, 0.55);
+  --glow-warn: rgba(251, 191, 36, 0.55);
+  --glow-danger: rgba(251, 113, 133, 0.6);
+  --glow-compensate: rgba(192, 132, 252, 0.6);
+  --glow-accent: rgba(124, 140, 255, 0.55);
+  --on-accent: #ffffff;
+  --code-key: #a5b4fc;
+  --code-string: #6ee7b7;
+  --code-number: #fcd34d;
+  --code-literal: #f0abfc;
+}
+:root[data-theme='light'] {
+  --bg-grid-strong: rgba(70, 80, 160, 0.16);
+  --glow-ok: rgba(5, 150, 105, 0.35);
+  --glow-warn: rgba(180, 83, 9, 0.35);
+  --glow-danger: rgba(225, 29, 72, 0.35);
+  --glow-compensate: rgba(147, 51, 234, 0.35);
+  --glow-accent: rgba(91, 108, 255, 0.35);
+  --code-key: #4338ca;
+  --code-string: #047857;
+  --code-number: #b45309;
+  --code-literal: #a21caf;
+}
+:root {
+  /* Deeper variant of the brand gradient: white text stays ≥ 4.5:1 on every stop. */
+  --accent-gradient-strong: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #0e7490 100%);
+}
