@@ -122,7 +122,11 @@ export function App({ runner = runOrder }: AppProps) {
             <MatrixView request={state.request} routing={state.scenario.routing} runner={runner} onOpen={openScenario} />
           )}
           {tab === 'parity' && <ParityView faults={state.scenario.faults} request={state.request} runner={runner} />}
-          {tab === 'ai' && <AiDetectView />}
+          {tab === 'ai' && (
+            <div className="page page--wide">
+              <AiDetectView />
+            </div>
+          )}
         </div>
       </main>
     </div>

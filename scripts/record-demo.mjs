@@ -146,9 +146,9 @@ async function waitForText(text, timeout = 60000) {
 }
 
 // ------------------------------------------------------------ the demo
-await page.goto(URL_, { waitUntil: 'networkidle0' });
+await page.goto(URL_, { waitUntil: 'load', timeout: 60000 });
 await page.evaluate(() => { localStorage.setItem('flowshift.theme', 'dark'); });
-await page.reload({ waitUntil: 'networkidle0' });
+await page.reload({ waitUntil: 'load', timeout: 60000 });
 await sleep(1500); // let the warm-up requests wake the serverless functions
 
 await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 88, everyNthFrame: 1 });
@@ -166,24 +166,24 @@ await send(5500);
 await caption('✓ Verified: the actual response matches the expected contract', 'Status, headers, error flags and every upstream call are checked against an independent model');
 await sleep(4500);
 
-await click('Flaky users');
 await caption('Flaky upstream: the first call fails with 503…', '…the gateway retries once and the order still succeeds');
+await click('Flaky users');
 await send(5500);
 
-await click('Users down');
 await caption('Users is down: it is non-critical, so the gateway degrades gracefully', '201 Created with a guest profile and an x-degraded header instead of an error');
+await click('Users down');
 await send(6000);
 
-await click('Inventory outage');
 await caption('Inventory outage: critical, retried twice, then 503 + Retry-After: 30', 'Payments is never called: the order stops safely');
+await click('Inventory outage');
 await send(6500);
 
-await click('Payment declined');
 await caption('Card declined → 402, and the saga releases the reserved stock', 'The dashed violet edge is the compensation call');
+await click('Payment declined');
 await send(6000);
 
-await click('Payment timeout');
 await caption('Payment timeout → 504 PAYMENT_STATUS_UNKNOWN', 'Payments are never retried: the stock is kept and the order is flagged for reconciliation');
+await click('Payment timeout');
 await send(6500);
 
 await click('Migrate all to v2');

@@ -446,3 +446,8 @@
     animation-iteration-count: infinite !important;
   }
 }
+
+/* AI detect needs room for the editor and the detected-flow diagram side by side. */
+.page.page--wide {
+  max-width: 1440px;
+}
