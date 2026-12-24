@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.vercel
+.env
+.env.local
+video/raw
+*.log
+.DS_Store
+node_modules

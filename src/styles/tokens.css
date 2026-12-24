@@ -1,0 +1,99 @@
+/*
+ * FlowShift design tokens. Every component uses these variables only, so the
+ * light and dark themes stay consistent. Theme is set with
+ * <html data-theme="dark|light">; dark is the default.
+ */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --bg: #070a12;
+  --bg-grid: rgba(148, 163, 255, 0.06);
+  --surface: rgba(17, 22, 37, 0.72);
+  --surface-solid: #111625;
+  --surface-raised: #171d31;
+  --surface-hover: #1d2440;
+  --border: rgba(148, 163, 255, 0.14);
+  --border-strong: rgba(148, 163, 255, 0.28);
+
+  --text: #e8ecff;
+  --text-muted: #9aa3c7;
+  --text-faint: #6b7399;
+
+  --accent: #7c8cff;
+  --accent-2: #22d3ee;
+  --accent-gradient: linear-gradient(135deg, #7c8cff 0%, #a78bfa 45%, #22d3ee 100%);
+  --accent-soft: rgba(124, 140, 255, 0.16);
+
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.14);
+  --compensate: #c084fc;
+  --compensate-soft: rgba(192, 132, 252, 0.16);
+  --legacy: #f59e0b;
+  --legacy-soft: rgba(245, 158, 11, 0.14);
+  --new: #22d3ee;
+  --new-soft: rgba(34, 211, 238, 0.14);
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--border);
+  --shadow-glow: 0 0 0 1px rgba(124, 140, 255, 0.4), 0 8px 32px -8px rgba(124, 140, 255, 0.45);
+  --blur: blur(14px);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f7fc;
+  --bg-grid: rgba(70, 80, 160, 0.07);
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-hover: #eef1fb;
+  --border: rgba(40, 50, 110, 0.12);
+  --border-strong: rgba(40, 50, 110, 0.24);
+  --text: #121632;
+  --text-muted: #4f587d;
+  --text-faint: #7a82a6;
+  --accent: #5b6cff;
+  --accent-2: #0891b2;
+  --accent-soft: rgba(91, 108, 255, 0.12);
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.1);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.1);
+  --danger: #e11d48;
+  --danger-soft: rgba(225, 29, 72, 0.09);
+  --compensate: #9333ea;
+  --compensate-soft: rgba(147, 51, 234, 0.1);
+  --legacy: #b45309;
+  --legacy-soft: rgba(180, 83, 9, 0.1);
+  --new: #0e7490;
+  --new-soft: rgba(14, 116, 144, 0.1);
+  --shadow: 0 10px 30px -16px rgba(30, 40, 90, 0.25), 0 0 0 1px var(--border);
+  --shadow-glow: 0 0 0 1px rgba(91, 108, 255, 0.35), 0 8px 28px -10px rgba(91, 108, 255, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+  }
+}
