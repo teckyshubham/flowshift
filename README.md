@@ -10,7 +10,7 @@
 ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![License MIT](https://img.shields.io/badge/license-MIT-green)
 
-![A request flowing through the gateway to three upstream services; the actual response matches the expected contract](docs/screenshots/flow-verified.jpg)
+![A request flowing through the gateway to three upstream services; the actual response matches the expected contract](docs/screenshots/flow-verified.png)
 
 </div>
 
@@ -36,7 +36,7 @@ FlowShift answers these questions **visually and verifiably**. Pick which upstre
 | **Parity check** | Sends the same request through all-legacy and all-new, diffs the responses field by field and shows the speed-up. |
 | **AI flow detection (Gemini)** | Paste API code, an OpenAPI spec, a cURL command or plain English. Gemini maps the call flow and the failure responses, and deterministic rules then check its answer (*AI-suggested, rules-validated*). |
 | **Explain with AI** | A plain-English explanation of any run: the root cause, why the gateway answered that way, and what to fix. |
-| **Designed for humans** | Dark and light themes, keyboard operable, screen-reader labels, reduced-motion aware, shareable URLs, works on a 375px phone. |
+| **Designed for humans** | Light (default) and dark themes from one design system, AA contrast, keyboard operable, screen-reader labels, reduced-motion aware, shareable URLs, works on a 375px phone. |
 
 <table>
 <tr>
@@ -48,11 +48,11 @@ FlowShift answers these questions **visually and verifiably**. Pick which upstre
 <td align="center"><sub>Failure matrix: 24/24 verified against the live API</sub></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/parity-light.png" alt="Parity check in the light theme: safe to migrate"></td>
+<td><img src="docs/screenshots/flow-dark.png" alt="The same payment-declined flow in the dark theme"></td>
 <td align="center"><img src="docs/screenshots/mobile.png" alt="Phone layout" width="260"></td>
 </tr>
 <tr>
-<td align="center"><sub>Parity check: legacy vs new, field by field</sub></td>
+<td align="center"><sub>Dark theme, same flow</sub></td>
 <td align="center"><sub>Phone layout</sub></td>
 </tr>
 </table>

@@ -148,7 +148,7 @@ async function waitForText(text, timeout = 60000) {
 
 // ------------------------------------------------------------ the demo
 await page.goto(URL_, { waitUntil: 'load', timeout: 60000 });
-await page.evaluate(() => { localStorage.setItem('flowshift.theme', 'dark'); });
+await page.evaluate(() => { localStorage.setItem('flowshift.theme', 'light'); });
 await page.reload({ waitUntil: 'load', timeout: 60000 });
 await sleep(1500); // let the warm-up requests wake the serverless functions
 
