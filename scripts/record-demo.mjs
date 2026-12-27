@@ -142,7 +142,8 @@ async function send(waitMs = 5200) {
 }
 
 async function waitForText(text, timeout = 60000) {
-  await page.waitForFunction((t) => document.body.innerText.includes(t), { timeout, polling: 250 }, text);
+  // innerText follows CSS text-transform, so compare case-insensitively.
+  await page.waitForFunction((t) => document.body.innerText.toLowerCase().includes(t.toLowerCase()), { timeout, polling: 250 }, text);
 }
 
 // ------------------------------------------------------------ the demo

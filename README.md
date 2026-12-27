@@ -150,6 +150,7 @@ The core promise, *"this is the response your client will get"*, is checked by t
 | Invariants in `shared/expected.test.ts` | Over 1,024 scenarios: payments never retried, release only after a reserve succeeded and a charge failed, 2xx only when every critical call succeeded, `Retry-After` exactly on 503s, and more. |
 | `tests/integration/edge-requests.test.ts` | Regressions found by an independent review: ids like `__proto__` and `constructor`, and invalid input. |
 | `scripts/verify-live.ts` | Runs 80 scenarios against the **deployed** app and compares each with the oracle. |
+| `npm run e2e` (`scripts/e2e.mjs`) | Headless Chrome drives the real UI (every preset, all 24 fault pickers, migration switches, request form, canvas, inspector, matrix, parity, URL hash, AI tab, themes, mobile, a11y smoke) and checks each response against the oracle. `-- --url <deployment> --ai` tests a deployment with real Gemini calls. |
 | AI | Mocked Gemini tests (request shape, repair, 429, timeouts, model fallback, the key never leaks) and exhaustive tests of the rules validator. |
 | UI | Testing Library component tests; URL, replay and parity maths checked across all 512 combinations. |
 

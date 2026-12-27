@@ -22,6 +22,7 @@ export function RequestForm({ request, onChange }: RequestFormProps) {
     if (custom && known && request.userId !== typedId) setCustom(false);
   }
   const showCustom = custom || !known;
+  const [qtyDraft, setQtyDraft] = useState<string | null>(null);
   return (
     <div className="req-form">
       <div className="field">
@@ -83,8 +84,15 @@ export function RequestForm({ request, onChange }: RequestFormProps) {
             inputMode="numeric"
             min={1}
             max={99}
-            value={request.quantity}
-            onChange={(e) => onChange({ quantity: Number(e.target.value) })}
+            // A draft string lets the field be emptied while typing; the order
+            // quantity only changes for a whole number ≥ 1 (clamped to 99).
+            value={qtyDraft ?? String(request.quantity)}
+            onChange={(e) => {
+              const v = e.target.value;
+              setQtyDraft(v);
+              if (/^\d+$/.test(v) && Number(v) >= 1) onChange({ quantity: Number(v) });
+            }}
+            onBlur={() => setQtyDraft(null)}
           />
         </div>
       </div>

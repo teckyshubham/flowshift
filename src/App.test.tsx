@@ -61,12 +61,13 @@ describe('App', () => {
   it('toggles and persists the theme', async () => {
     const user = userEvent.setup();
     render(<App runner={runner} />);
+    expect(document.documentElement.dataset.theme).toBe('light');
+    await user.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
     expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(localStorage.getItem('flowshift.theme')).toBe('dark');
     await user.click(screen.getByRole('button', { name: 'Switch to light theme' }));
     expect(document.documentElement.dataset.theme).toBe('light');
     expect(localStorage.getItem('flowshift.theme')).toBe('light');
-    await user.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
-    expect(document.documentElement.dataset.theme).toBe('dark');
   });
 
   it('survives a storage failure', () => {
@@ -77,7 +78,7 @@ describe('App', () => {
       throw new Error('denied');
     });
     render(<App runner={runner} />);
-    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(document.documentElement.dataset.theme).toBe('light');
   });
 
   it('restores the scenario from the URL and keeps the hash in sync', async () => {

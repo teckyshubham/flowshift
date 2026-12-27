@@ -1055,8 +1055,8 @@
 .waterfall__scale {
   position: relative;
   height: 18px;
-  margin-left: 132px;
-  margin-right: 92px;
+  margin-left: 128px;
+  margin-right: 88px;
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--text-faint);
@@ -1079,7 +1079,7 @@
 }
 .wf-row {
   display: grid;
-  grid-template-columns: 124px 1fr 84px;
+  grid-template-columns: 120px 1fr 80px;
   gap: 8px;
   align-items: center;
   min-height: 30px;
