@@ -13,6 +13,14 @@ export function RequestForm({ request, onChange }: RequestFormProps) {
   const id = useId();
   const known = Object.hasOwn(USERS, request.userId);
   const [custom, setCustom] = useState(!known);
+  // When the id changes from outside (URL hash, presets) to a known user, leave
+  // custom mode. Ids typed into the custom box itself keep the box open.
+  const [prevUserId, setPrevUserId] = useState(request.userId);
+  const [typedId, setTypedId] = useState<string | undefined>(undefined);
+  if (request.userId !== prevUserId) {
+    setPrevUserId(request.userId);
+    if (custom && known && request.userId !== typedId) setCustom(false);
+  }
   const showCustom = custom || !known;
   return (
     <div className="req-form">
@@ -48,7 +56,10 @@ export function RequestForm({ request, onChange }: RequestFormProps) {
             value={request.userId}
             maxLength={64}
             spellCheck={false}
-            onChange={(e) => onChange({ userId: e.target.value })}
+            onChange={(e) => {
+              setTypedId(e.target.value);
+              onChange({ userId: e.target.value });
+            }}
           />
         </div>
       )}

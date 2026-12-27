@@ -5,6 +5,7 @@ import type { ServiceView, AttemptView } from '../../lib/flowModel.js';
 import { faultMeta, OP_LABEL, OUTCOME_LABEL, PRIMARY_OP_LABEL, VERSION_LABEL } from '../../lib/labels.js';
 import { isGatewayActive, isServiceActive } from '../../lib/timeline.js';
 import { Icon } from '../Icons.js';
+import { nodeVerdict } from '../../lib/flowModel.js';
 import { StatusPill } from '../StatusPill.js';
 import { useFlow, usePlayheadTime } from './context.js';
 
@@ -116,10 +117,11 @@ export function ServiceNode({ data }: NodeProps<ServiceNodeT>) {
   const releasedShown = view.released && revealed(view.releaseSpanId);
   const allRevealed = shown.length === view.attempts.length;
   const fm = faultMeta(fault, service);
+  const verdict = nodeVerdict(view, policy.critical);
   return (
     <div
       className={`fnode fnode--service fnode--${version}${active ? ' is-active' : ''}${view.called ? '' : ' is-skipped'}${
-        allRevealed && view.final !== undefined && view.final !== 'ok' && mode !== 'expected' ? ' is-failed' : ''
+        allRevealed && mode !== 'expected' && verdict !== undefined && verdict !== 'ok' ? ` is-${verdict}` : ''
       }`}
     >
       <Handle type="target" position={Position.Left} isConnectable={false} />

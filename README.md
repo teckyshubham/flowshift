@@ -59,7 +59,9 @@ FlowShift answers these questions **visually and verifiably**. Pick which upstre
 
 ## Demo video
 
-▶️ A recorded walkthrough of the live app is linked from the [latest release](https://github.com/teckyshubham/flowshift/releases).
+▶️ **[Watch the 2-minute captioned walkthrough](https://github.com/teckyshubham/flowshift/releases/download/v1.0.0/FlowShift-Demo.mp4)** (MP4, recorded automatically against the live app with `scripts/record-demo.mjs`).
+
+It covers the flow replay, retries, graceful degradation, saga compensation, payment-timeout reconciliation, migrating to v2, the failure matrix verified 24/24 live, the parity check, and Gemini flow detection and explanation.
 
 ## How it works
 
@@ -151,7 +153,7 @@ The core promise, *"this is the response your client will get"*, is checked by t
 | AI | Mocked Gemini tests (request shape, repair, 429, timeouts, model fallback, the key never leaks) and exhaustive tests of the rules validator. |
 | UI | Testing Library component tests; URL, replay and parity maths checked across all 512 combinations. |
 
-**373 tests**, strict TypeScript (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), strict ESLint, CI on every push.
+**380+ tests**, strict TypeScript (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), strict ESLint, CI on every push.
 
 ## Run it locally
 

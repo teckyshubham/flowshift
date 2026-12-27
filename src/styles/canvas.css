@@ -196,6 +196,11 @@
   border-color: color-mix(in srgb, var(--danger) 60%, transparent);
   box-shadow: 0 0 0 4px var(--danger-soft), var(--shadow);
 }
+/* Non-critical upstream replaced by a fallback: the order degraded, it did not fail. */
+.fnode.is-degraded {
+  border-color: color-mix(in srgb, var(--warn) 60%, transparent);
+  box-shadow: 0 0 0 4px var(--warn-soft), var(--shadow);
+}
 
 .fnode__head {
   display: flex;

@@ -73,6 +73,18 @@ export function serviceViewFromTrace(service: ServiceName, trace: Trace): Servic
   };
 }
 
+/**
+ * Visual verdict for a service node once its attempts are shown.
+ * A non-critical upstream that failed for a technical reason was replaced by a
+ * fallback (the order degraded, it did not fail), so it reads as a warning.
+ */
+export function nodeVerdict(view: ServiceView, critical: boolean): 'ok' | 'degraded' | 'failed' | undefined {
+  if (view.final === undefined) return undefined;
+  if (view.final === 'ok') return 'ok';
+  if (!critical && view.final !== 'business_error') return 'degraded';
+  return 'failed';
+}
+
 /** Does the run's scenario still match what is on screen? */
 export function routeLabel(scenario: Scenario, service: ServiceName): string {
   return scenario.routing[service] === 'new' ? 'v2' : 'v1';
