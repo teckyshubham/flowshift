@@ -57,9 +57,15 @@ FlowShift answers these questions **visually and verifiably**. Pick which upstre
 </tr>
 </table>
 
+## User guide
+
+New here? The **[user guide](docs/USER_GUIDE.md)** explains every screen, scenario, fault and API field, with a step-by-step workflow for your own migration.
+
 ## Demo video
 
 ▶️ **[Watch the 2-minute captioned walkthrough](https://github.com/teckyshubham/flowshift/releases/download/v1.0.0/FlowShift-Demo.mp4)** (MP4, recorded automatically against the live app with `scripts/record-demo.mjs`).
+
+▶️ **[Full feature walkthrough with subtitles](https://github.com/teckyshubham/flowshift/releases/download/v1.0.0/FlowShift-Walkthrough.mp4)** (about 3 minutes, every feature in order; `scripts/record-walkthrough.mjs`).
 
 It covers the flow replay, retries, graceful degradation, saga compensation, payment-timeout reconciliation, migrating to v2, the failure matrix verified 24/24 live, the parity check, and Gemini flow detection and explanation.
 
